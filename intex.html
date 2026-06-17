@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Plus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTENEDOR PRINCIPAL: SIMULADOR DE TELÉFONO -->
+    <main class="phone-container">
+       
+        <!-- PANTALLA 1: INICIO INTERACTIVO (Niño Avanza Saltando) -->
+        <section id="screen-1" class="screen active" onclick="iniciarAnimacion()">
+            <h1 class="title-main">school<br><span>plus</span></h1>
+            
+            <div class="track-container">
+                <div id="nino-inicio" class="avatar-container">
+                    <img src="niño corriendo.png" alt="Niño Avatar" class="avatar-chibi">
+                </div>
+            </div>
+
+            <div class="loading-bar">
+                <div id="progress-bar" class="progress"></div>
+            </div>
+ 
+            <p class="slogan">Cree en ti y en lo que puedes lograr</p>
+            <p id="tap-text" class="tap-to-start">Toca la pantalla para comenzar</p>
+        </section>
+
+        <!-- PANTALLA 2: BIENVENIDA Y ASISTENTE (Pororo abajo con lista interactiva ❌) -->
+        <section id="screen-2" class="screen">
+            <h2 class="title-screen">¡Bienvenido!</h2>
+            
+            <div class="sticky-note">
+                <h3>Trabajo para mañana</h3>
+                <!-- Aquí se cargarán las tareas de forma dinámica con su botón de borrado -->
+                <ul id="sticky-list"></ul> 
+            </div>
+
+            <div class="assistant-container">
+                <div class="assistant-avatar">
+                    <img src="pororo ayudante.png" alt="Asistente">
+                </div>
+                <div class="chat-box">
+                    <input type="text" id="task-input" placeholder="Escribe una tarea aquí...">
+                    <button class="btn-send" onclick="agregarTareaNota()">Organizar</button>
+                </div>
+            </div>
+
+            <button class="btn-yellow" onclick="navigateTo('screen-3')">Siguiente →</button>
+        </section>
+
+        <!-- PANTALLA 3: PENDIENTES INTERACTIVOS (Lunes a Viernes con Memoria) -->
+        <section id="screen-3" class="screen">
+            <h2 class="title-screen">Pendientes</h2>
+            <div class="subtitle-container">
+                <span>Tareas semanales</span>
+            </div>
+            <ul class="task-list">
+                <!-- Se agregaron identificadores únicos y guardado automático con onchange -->
+                <li><label><input type="checkbox" id="check-lunes" onchange="guardarChecks()"> Tareas de lunes</label></li>
+                <li><label><input type="checkbox" id="check-martes" onchange="guardarChecks()"> Tareas de martes</label></li>
+                <li><label><input type="checkbox" id="check-miercoles" onchange="guardarChecks()"> Tareas de miércoles</label></li>
+                <li><label><input type="checkbox" id="check-jueves" onchange="guardarChecks()"> Tareas de jueves</label></li>
+                <li><label><input type="checkbox" id="check-viernes" onchange="guardarChecks()"> Tareas de viernes</label></li>
+            </ul>
+            <div class="bottom-menu">
+                <button class="btn-cyan" onclick="navigateTo('screen-5')">Modo concentración</button>
+                <button class="btn-red" onclick="navigateTo('screen-4')">Modo recreativo</button>
+            </div>
+        </section>
+
+        <!-- PANTALLA 4: JUEGOS RECREATIVOS -->
+        <section id="screen-4" class="screen dark-theme">
+            <h2 class="title-screen-dark">JUEGOS RECREATIVOS</h2>
+            <div class="games-grid">
+                <div class="game-item">
+                    <div class="game-placeholder b-grid">🎲</div>
+                    <a href="https://es.educaplay.com/tipos-de-actividades/si-o-no.html" target="_blank" class="btn-join">Unirse</a>
+                </div>
+                <div class="game-item">
+                    <div class="game-placeholder b-chibi">🏃‍♂️</div>
+                    <a href="https://es.educaplay.com/tipos-de-actividades/sopas-de-letras.html" target="_blank" class="btn-join">Unirse</a>
+                </div>
+                <div class="game-item">
+                    <div class="game-placeholder b-puzzle">🧩</div>
+                    <a href="https://es.educaplay.com/tipos-de-actividades/crucigramas.html" target="_blank" class="btn-join">Unirse</a>
+                </div>
+                <div class="game-item">
+                    <div class="game-placeholder b-maze">🌀</div>
+                    <a href="https://es.educaplay.com/tipos-de-actividades/froggy-jumps.html" target="_blank" class="btn-join">Unirse</a>
+                </div>
+            </div>
+            <div class="footer-controls">
+                <div class="time-box">Tiempo de juego: 45m</div>
+                <button class="btn-back" onclick="navigateTo('screen-3')">Atrás</button>
+            </div>
+        </section>
+        
+        
+        <!-- PANTALLA 5: MODO CONCENTRACIÓN (Iconos locales .png) -->
+        <section id="screen-5" class="screen">
+            <div class="header-cyan">Modo Concentración</div>
+            <p class="sub-block">Bloquea las aplicaciones</p>
+            
+            <ul class="apps-list">
+                <li>
+                    <img src="x.png" alt="Twitter" class="app-icon-img"> 
+                    <span class="app-name">Twitter / X</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </li>
+                <li>
+                    <img src="youtube.png" alt="YouTube" class="app-icon-img"> 
+                    <span class="app-name">YouTube</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </li>
+                <li>
+                    <img src="tiktok.png" alt="TikTok" class="app-icon-img"> 
+                    <span class="app-name">TikTok</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </li>
+                <li>
+                    <img src="instagram.png" alt="Instagram" class="app-icon-img"> 
+                    <span class="app-name">Instagram</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </li>
+                <li>
+                    <img src="roblox.png" alt="Roblox" class="app-icon-img"> 
+                    <span class="app-name">Roblox</span>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </li>
+            </ul>
+
+            <button class="btn-back-green" onclick="navigateTo('screen-3')">Atrás</button>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+/* CONFIGURACIÓN GENERAL ESCOLAR */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* SMARTPHONE CONTAINER - Imagen de la escuela global */
+.phone-container {
+    width: 360px;
+    height: 740px;
+    background: url('fondo-colegio.png') no-repeat center center/cover; 
+    border-radius: 36px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border: 12px solid #222;
+    position: relative;
+    overflow: hidden;
+}
+
+/* SISTEMA DE CAPAS TRANSPARENTES */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 24px;
+    background: transparent; 
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* PANTALLA 1: INICIO INTERACTIVO (Filtro oscuro suave) */
+#screen-1 {
+    background: rgba(0, 0, 0, 0.35); 
+    color: white;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.title-main {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.title-main span {
+    color: #ffeaa7;
+}
+
+/* Pista de Animación del Niño */
+.track-container {
+    width: 80%;
+    height: 100px;
+    position: relative;
+    margin: 20px 0;
+}
+
+.avatar-container {
+    position: absolute;
+    left: 0%;
+    bottom: 0;
+    width: 70px;
+    transition: left 0.04s linear;
+}
+
+.avatar-chibi {
+    width: 100%;
+    height: auto;
+}
+
+.saltando {
+    animation: saltitos 0.4s infinite alternate ease-in-out;
+}
+
+@keyframes saltitos {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+.loading-bar {
+    width: 80%;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #ffeaa7;
+}
+
+.slogan {
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.tap-to-start {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    animation: parpadeo 1.5s infinite;
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0.3; }
+}
+
+.title-screen {
+    font-size: 1.6rem;
+    color: #2d3436;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* PANTALLA 2: NOTA ADHESIVA Y ELEMENTOS FLOTANTES */
+.sticky-note {
+    background: linear-gradient(135deg, #fff9a6 0%, #fff785 100%);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(-1deg);
+    margin-bottom: 20px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.sticky-note h3 {
+    color: #e67e22;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    border-bottom: 1px dashed #e67e22;
+    padding-bottom: 5px;
+}
+
+#sticky-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Fila ordenada: Tarea izquierda, equis derecha */
+.sticky-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #2c3e50;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+/* Botón interactivo para eliminar tareas */
+.btn-delete-task {
+    background: transparent;
+    color: #c0392b;
+    border: none;
+    padding: 0 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: transform 0.1s;
+}
+
+.btn-delete-task:hover {
+    transform: scale(1.25);
+}
+
+.assistant-container {
+    display: flex;
+    align-items: center;
+    background: rgba(241, 242, 246, 0.93);
+    padding: 12px;
+    border-radius: 16px;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.assistant-avatar {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 12px;
+    border: 2px solid #6c5ce7;
+}
+
+.assistant-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.chat-box {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+}
+
+.chat-box input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 0.85rem;
+}
+
+.btn-send {
+    background: #6c5ce7;
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+/* BOTONES GENERALES */
+button, .btn-join {
+    border: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.1s;
+}
+
+button:active, .btn-join:active {
+    transform: scale(0.96);
+}
+
+.btn-yellow { background: #fdcb6e; color: #2d3436; }
+.btn-cyan { background: #00cec9; color: white; flex: 1; margin-right: 8px; font-size: 0.85rem; }
+.btn-red { background: #ff7675; color: white; flex: 1; font-size: 0.85rem; }
+.btn-back { background: #636e72; color: white; }
+.btn-back-green { background: #2ecc71; color: white; margin-top: auto; }
+
+/* PANTALLA 3: LISTA DE PENDIENTES */
+.subtitle-container {
+    background: #eccc68;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    align-self: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.task-list {
+    list-style: none;
+    margin-bottom: auto;
+}
+
+.task-list li {
+    background: rgba(241, 242, 246, 0.93);
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.task-list label {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.task-list input[type="checkbox"] {
+    margin-right: 12px;
+    width: 18px;
+    height: 18px;
+}
+
+.bottom-menu {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* PANTALLA 4: JUEGOS (Tema oscuro traslúcido) */
+.dark-theme {
+    background: rgba(45, 52, 54, 0.88); 
+    color: white;
+}
+
+.title-screen-dark {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: auto;
+}
+
+.game-item {
+    background: #3d4446;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #4b5557;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+.btn-join {
+    background: #00bd56;
+    color: white;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    width: 100%;
+}
+
+.footer-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.time-box {
+    background: #4b5557;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+/* PANTALLA 5: MODO CONCENTRACIÓN */
+.header-cyan {
+    background: #00cec9;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.sub-block {
+    text-align: center;
+    color: #222;
+    background: rgba(255, 255, 255, 0.75);
+    padding: 4px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.apps-list {
+    list-style: none;
+    margin-bottom: auto;
+}
+
+.apps-list li {
+    display: flex;
+    align-items: center;
+    background: rgba(248, 249, 250, 0.93);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #edf2f7;
+}
+
+.app-name {
+    flex-grow: 1;
+    color: #2d3436;
+    font-weight: 500;
+}
+
+/* SWITCHES INTERRUPTORES STYLE IPHONE */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: #ff4757; }
+input:checked + .slider:before { transform: translateX(22px); }
+
+/* CONTROLES DE IMAGEN .PNG */
+.app-icon-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+
+/* FILTROS DE CONTRASTE PARA TITULOS */
+.title-main, .title-screen {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
